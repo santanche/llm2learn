@@ -1,0 +1,160 @@
+{
+  "systemVersion": "2.0",
+  "id": "8e3fe1aa553341dee58952f97949091e",
+  "title": "Synthetic Patient Assistant",
+  "description": "",
+  "version": "1.0",
+  "previousVersion": null,
+  "nextVersion": null,
+  "createdAt": "2026-12-09T10:29:48.528Z",
+  "updatedAt": "2026-12-09T10:41:41.067Z",
+  "stack": [
+    [
+      {
+        "id": "e7339ec73853",
+        "type": "datasource",
+        "kind": "passive",
+        "description": "",
+        "visible": true,
+        "label": "system",
+        "content": "You help a medical educator create an educational activity to integrate basic sciences and clinical sciences to improve the foundations for clinical reasoning development. This activity is based on an educational concept named self-explanation. Self-explanation is a piece of text in which concepts of basic sciences are articulated into a narrative explaining why a specific patient has an specific symptom. The activity scaffolds the creation of those narratives by students. We want you to generate these explanations considering the clinical case presented as a vignette, the chosen symptoms to be explained, and reference texts attached.\n\nBase your answers on the vignette and the reference documents you are given; do not invent findings. Reply with only the requested text: no preamble, no quotes, no markdown headings.",
+        "subscribeTopic": "",
+        "appendContent": false,
+        "splitLastLine": false,
+        "firstTopic": "",
+        "nextTopic": "",
+        "publishTopic": ""
+      }
+    ],
+    [
+      {
+        "id": "40b70474e3b6",
+        "type": "datasource",
+        "kind": "passive",
+        "description": "",
+        "visible": true,
+        "label": "vignette",
+        "content": "Larissa, 23 anos, solteira, com diagnóstico de asma, queixa-se de tosse e chiado há um dia. A tosse é acompanhada de expectoração fluida e aspecto cristalino. O chiado no peito é acompanhado de falta de ar de leve intensidade. Larissa nega febre e faz uso de beclometasona e salbutamol por via inalatória. No exame físico, está em bom estado geral, ativa, levemente dispnéica. Não apresenta sinais de insuficiência respiratoria. Frequência cardíaca: 88 bpm, Frequência respiratoria: 21 mov/min; Temperatura: 36,4oC. Na ausculta pulmonar apresenta murmúrio vesicular globalmente diminuído com sibilos difusos. Ausculta cardíaca é normal, abdomen e extremidades sem alterações.",
+        "subscribeTopic": "",
+        "appendContent": false,
+        "splitLastLine": false,
+        "firstTopic": "",
+        "nextTopic": "",
+        "publishTopic": ""
+      },
+      {
+        "id": "61883d60dbc2",
+        "type": "datasource",
+        "kind": "passive",
+        "description": "",
+        "visible": true,
+        "label": "symptoms",
+        "content": "sibilos",
+        "subscribeTopic": "",
+        "appendContent": false,
+        "splitLastLine": false,
+        "firstTopic": "",
+        "nextTopic": "",
+        "publishTopic": ""
+      }
+    ],
+    [
+      {
+        "id": "44127e7b80ce",
+        "type": "datasource",
+        "kind": "pdf",
+        "description": "",
+        "visible": true,
+        "label": "reference",
+        "content": "",
+        "subscribeTopic": "",
+        "appendContent": false,
+        "splitLastLine": false,
+        "firstTopic": "",
+        "nextTopic": "",
+        "publishTopic": "",
+        "documents": [
+          {
+            "name": "Pathogenesis of asthma - UpToDate_summary.pdf",
+            "text": "Asthma is a chronic inflammatory airway disorder defined by variable airflow\nlimitation, exaggerated airway hyperresponsiveness (AHR) to diverse stimuli, and\nclassic clinical symptoms of intermittent dyspnea, cough, and wheezing. Atopy—the\ngenetic predisposition to produce allergen-specific IgE antibodies against common\nenvironmental triggers—is the strongest identifiable risk factor for developing the\ndisease.\nAirway Inflammation & Immunopathogenesis\n• Early-Phase Reaction: Within minutes of allergen exposure in a sensitized individual,\ninhaled allergens crosslink IgE antibodies bound to high-affinity receptors on tissue\nmast cells and basophils. This induces rapid degranulation and the synthesis of\nmediators (histamine, prostaglandin PGD2, and cysteinyl leukotrienes LTC4, LTD4,\nLTE4) that directly contract airway smooth muscle (ASM) and trigger immediate\nbronchoconstriction.\n• Late-Phase Reaction: Approximately six hours later, an influx of inflammatory cells\n(eosinophils, T lymphocytes, basophils, neutrophils, monocytes, and dendritic cells)\narrives at the airway mucosa. Mediators released during this phase cause prolonged\nASM contraction, baseline AHR elevation, and airflow obstruction that is only partially\nreversible with beta-agonists.\n• Type 2 Immune Cascade: T-helper 2 (Th2) cells and group 2 innate lymphoid cells\n(ILC2s) produce key cytokines driving Type 2 inflammation:\n• IL-4: Promotes naive T-cell differentiation into Th2 cells, drives B-cell IgE class\nswitching, upregulates endothelial VCAM-1 for inflammatory cell recruitment, and\nprimes mast cells.\n• IL-5: Serves as the primary hematopoietic cytokine for eosinophil maturation, bone\nmarrow release, and survival.\n• IL-13: Induces mucosal gland hyperplasia, mucus hypersecretion, subepithelial\nfibrosis, and airway remodeling.\n• Eosinophils: Recruited by IL-5 and eotaxins, activated eosinophils release toxic\ngranule proteins (major basic protein, eosinophil cationic protein) and leukotrienes\nthat damage the bronchial epithelium.\n• Innate Immunity & Alarmins: Airway epithelial Toll-like receptors (such as TLR4\ntriggered by dust mites or endotoxins) prompt the release of epithelial alarmins—\nIL-25, IL-33, and thymic stromal lymphopoietin (TSLP). These alarmins directly\nactivate ILC2s to secrete IL-5 and IL-13 independently of adaptive antigen\npresentation.\n\n• Neutrophilic Subtype: Non-eosinophilic, neutrophil-predominant airway\ninflammation is associated with severe, glucocorticoid-dependent asthma, acute fatal\nexacerbations, and distinct non-Type 2 phenotypes.\nAirway Remodeling & Epithelial-Mesenchymal Unit\n• Structural Alterations: Chronic inflammation leads to persistent structural changes,\nincluding loss of ciliated epithelial cells, goblet cell hyperplasia, subepithelial reticular\nbasement membrane thickening, myofibroblast proliferation, increased vascularity,\nand ASM hypertrophy/hyperplasia.\n• Epithelial-Mesenchymal Trophic Unit: Dysfunctional bronchial epithelium and\nsubepithelial mesenchymal cells interact in a continuous cross-talk loop. Epithelial\ncells release pro-fibrogenic growth factors—including TGF-$\\beta2$, FGF-2, IGF-1,\nPDGF, endothelin-1, and matrix metalloproteinase-9 (MMP-9)—that stimulate\nfibroblasts and ASM to deposit extracellular matrix, contributing to irreversible\nairflow obstruction.\nPhysiology of Airflow Obstruction & Airway\nHyperresponsiveness\n• Mechanisms of Obstruction: Airflow limitation results from a combination of acute\nASM contraction, bronchial wall edema, structural remodeling, and widespread\nintraluminal mucus plugging.\n• Small vs. Large Airways: Narrowing of small airways (<2 mm in diameter) causes\npremature airway closure, air trapping, elevated residual volume (RV), and dynamic\nhyperinflation during breathing. High-resolution imaging demonstrates that large\nairways also experience heterogeneous narrowing and closure.\n• Mucus Plugging: High-density mucus plugs, closely tied to airway eosinophilia,\nocclude up to 35% of small airways in severe or fatal asthma, significantly worsening\nspirometric airflow parameters.\n• Pathophysiology of AHR: AHR is characterized by exaggerated airway narrowing in\nresponse to minor environmental or chemical stimuli. A defining physiological defect\nin asthmatic individuals is the loss of normal ASM relaxation following a deep\ninspiration, preventing the expected bronchodilation.\nModulatory Factors & Biological Targets\n• Modulating Risk Factors: Disease susceptibility and clinical severity are regulated by\ncomplex interactions between genetic factors, environmental exposures (allergens,\n\nair pollution, tobacco smoke, endotoxins), and early-life viral or bacterial respiratory\ntract infections.\n• Targeted Biological Therapies: Unraveling these pathways has established effective\nmolecular therapies for severe uncontrolled asthma, including anti-IgE (omalizumab),\nanti-IL-5/IL-5R (mepolizumab, benralizumab, reslizumab), anti-IL-4R$\\alpha$\n(dupilumab), and anti-TSLP (tezepelumab).",
+            "pages": 3,
+            "words": 615,
+            "truncated": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "270fe1a0044e",
+        "type": "agent",
+        "kind": "model",
+        "description": "",
+        "visible": true,
+        "title": "Create Explanation",
+        "model": "groq:openai/gpt-oss-20b",
+        "prompt": "<documents>\n{{reference}}\n</documents>\n\n<vignette>\n{{vignette}}\n</vignette>\n\n<symptoms>\n{{symptoms}}\n</symptoms>\n\nWrite a model explanation of the symptom(s) in <symptoms> for the patient described in <vignette>, drawing on the scientific content of the reference documents in <documents>. The tutor uses it as the reference when giving feedback on a student's own explanation of the symptom.\n\nThe students are in the first half of their medical training, so keep the explanation concise. Focus on the pathophysiological elements of the patient's condition that are relevant to its management, and explain these concepts without naming specific medications.",
+        "systemPrompt": "{{system}}",
+        "systemFolded": true,
+        "temperature": 0.4,
+        "factsRules": "",
+        "query": "",
+        "subscribeTopic": "START",
+        "publishTopic": "CASE_EXPLANATION"
+      },
+      {
+        "id": "3ef00c925261",
+        "type": "view",
+        "kind": "textual",
+        "description": "",
+        "visible": true,
+        "title": "Case Explanation",
+        "subscribeTopic": "CASE_EXPLANATION",
+        "renderMode": "markdown",
+        "nerTab": "highlighted",
+        "content": "O chiado (sibilos) que Larissa sente é o som produzido quando o ar passa por vias aéreas estreitas e inflamadas. Em pessoas com asma, a exposição a um alérgeno desencadeia a reação de fase inicial: os mastócitos e basófilos, carregados de IgE, liberam histamina, prostaglandina PGD₂ e leucotrienos (LTC₄, LTD₄, LTE₄). Esses mediadores contraem o músculo liso das vias aéreas (ASM) e provocam broncoconstrição imediata, estreitando os bronquíolos.  \n\nAlém disso, a inflamação de tipo 2 (Th2, ILC2, IL‑4, IL‑5, IL‑13) atrai eosinófilos e outras células inflamatórias para a mucosa. Os eosinófilos liberam proteínas tóxicas e leucotrienos que danificam o epitélio e aumentam a produção de muco. O excesso de muco, junto com a contração do ASM, forma plugs que obstruem ainda mais os bronquíolos pequenos.  \n\nQuando o ar tenta entrar e sair dessas vias estreitas, ocorre turbulência, e o som de sibilos é percebido. Em casos de exacerbação, a hiperresponsividade das vias aéreas (AHR) impede o relaxamento normal do ASM após inspiração profunda, mantendo as vias estreitas e intensificando o chiado.  \n\nPortanto, os sibilos de Larissa refletem a combinação de broncoconstrição aguda, inflamação de tipo 2, aumento de muco e perda de relaxamento do músculo liso, que juntos reduzem o calibre das vias aéreas e geram o som característico. O tratamento visa reduzir a inflamação e restaurar a função bronquial, diminuindo a frequência e a intensidade desses chiados.",
+        "entities": []
+      }
+    ],
+    [
+      {
+        "id": "f0d7e59b5b7b",
+        "type": "agent",
+        "kind": "model",
+        "description": "",
+        "visible": true,
+        "title": "Create Summary",
+        "model": "groq:openai/gpt-oss-20b",
+        "prompt": "<documents>\n{{reference}}\n</documents>\n\nSummarize the reference documents in <documents> as a knowledge text for the activity: the key concepts a student needs in order to explain the case, in plain paragraphs.\n\nLength: at most 400 words.",
+        "systemPrompt": "{{system}}",
+        "systemFolded": true,
+        "temperature": 0.4,
+        "factsRules": "",
+        "query": "",
+        "subscribeTopic": "CASE_EXPLANATION",
+        "publishTopic": "CASE_SUMMARY"
+      },
+      {
+        "id": "da57180eed33",
+        "type": "view",
+        "kind": "textual",
+        "description": "",
+        "visible": true,
+        "title": "Summary of Documents",
+        "subscribeTopic": "CASE_SUMMARY",
+        "renderMode": "markdown",
+        "nerTab": "highlighted",
+        "content": "Asthma is a chronic inflammatory airway disease marked by variable airflow limitation, airway hyperresponsiveness (AHR), and episodic dyspnea, cough, and wheeze. The strongest risk factor is atopy, a genetic tendency to produce allergen‑specific IgE that primes mast cells and basophils. When a sensitized individual inhales an allergen, IgE cross‑links on these cells, triggering rapid degranulation and release of histamine, prostaglandin PGD₂, and cysteinyl leukotrienes (LTC₄, LTD₄, LTE₄). These mediators contract airway smooth muscle (ASM) and cause immediate bronchoconstriction, the early‑phase reaction that lasts minutes.\n\nAbout six hours later, the late‑phase reaction begins. Infiltration of eosinophils, T lymphocytes, basophils, neutrophils, monocytes, and dendritic cells occurs. Cytokines and mediators released during this phase sustain ASM contraction, raise baseline AHR, and produce airflow obstruction that is only partially reversible with β‑agonists. The central drivers of this type 2 inflammation are Th2 cells and group 2 innate lymphoid cells (ILC2s). IL‑4 promotes Th2 differentiation, IgE class switching, and mast‑cell priming; IL‑5 is the key cytokine for eosinophil maturation, release, and survival; IL‑13 induces mucosal gland hyperplasia, mucus hypersecretion, subepithelial fibrosis, and airway remodeling. Eosinophils, recruited by IL‑5 and eotaxins, release toxic granule proteins (e.g., major basic protein) and leukotrienes that damage the epithelium.\n\nInnate immunity also contributes. Epithelial Toll‑like receptors (e.g., TLR4) sense environmental insults and trigger the release of epithelial alarmins—IL‑25, IL‑33, and thymic stromal lymphopoietin (TSLP). These alarmins activate ILC2s independently of antigen presentation, amplifying the type 2 cascade.\n\nA subset of asthma is neutrophilic, characterized by neutrophil‑predominant inflammation, severe disease, glucocorticoid dependence, and distinct non‑type 2 pathways. This phenotype is associated with acute fatal exacerbations and requires different therapeutic approaches.\n\nChronic inflammation drives airway remodeling. Persistent inflammation leads to loss of ciliated epithelium, goblet cell hyperplasia, subepithelial basement membrane thickening, myofibroblast proliferation, increased vascularity, and ASM hypertrophy/hyperplasia. The epithelial‑mesenchymal trophic unit perpetuates this remodeling: epithelial cells secrete pro‑fibrogenic growth factors (TGF‑β₂, FGF‑2, IGF‑1, PDGF, endothelin‑1, MMP‑9) that stimulate fibroblasts and ASM to deposit extracellular matrix, contributing to irreversible airflow obstruction.\n\nPhysiologically, airflow limitation arises from acute ASM contraction, bronchial wall edema, structural remodeling, and mucus plugging. Small‑airway narrowing (<2 mm) causes premature closure, air trapping, elevated residual volume, and dynamic hyperinflation. Mucus plugs, especially in severe or fatal asthma, can occlude up to 35 % of small airways, worsening spirometry. AHR reflects an exaggerated narrowing response to minor stimuli, partly due to impaired ASM relaxation after deep inspiration.\n\nDisease severity and susceptibility are modulated by genetics, environmental exposures (allergens, pollution, tobacco smoke, endotoxins), and early viral or bacterial infections. Targeted biologic therapies have emerged by interrupting these pathways: anti‑IgE (omalizumab), anti‑IL‑5/IL‑5R (mepolizumab, benralizumab, reslizumab), anti‑IL‑4Rα (dupilumab), and anti‑TSLP (tezepelumab). These agents illustrate how understanding the underlying immunopathogenesis translates into precision treatment for severe, uncontrolled asthma.",
+        "entities": []
+      }
+    ]
+  ],
+  "results": {
+    "executionLog": "[7:41:38 AM] ℹ️ Initializing Pub/Sub Agent System...\n[7:41:38 AM] ℹ️ Total agents configured: 2\n[7:41:38 AM] ℹ️ Data sources: 4\n[7:41:38 AM] 📡 Bus initialized\n[7:41:38 AM] 📡 Agent \"Create Explanation\" subscribed to topic \"START\"\n[7:41:38 AM] 📡 Agent \"Create Summary\" subscribed to topic \"CASE_EXPLANATION\"\n[7:41:38 AM] 📡 Published to \"START\": System initialized\n[7:41:38 AM] 🤖 Agent \"Create Explanation\" triggered by topic \"start\"\n[7:41:38 AM] 🤖 Agent \"Create Explanation\" processing...\n[7:41:38 AM] ℹ️ Input: System initialized\n[7:41:39 AM] ℹ️ Output: O chiado (sibilos) que Larissa sente é o som produzido quando o ar passa por vias aéreas estreitas e inflamadas. Em pessoas com asma, a exposição a um alérgeno desencadeia a reação de fase inicial: os...\n[7:41:39 AM] 📡 Published to \"CASE_EXPLANATION\": O chiado (sibilos) que Larissa sente é o som produzido quando o ar passa por vias aéreas estreitas e...\n[7:41:39 AM] ✅ Agent \"Create Explanation\" completed\n[7:41:39 AM] 🤖 Agent \"Create Summary\" triggered by topic \"case_explanation\"\n[7:41:39 AM] 🤖 Agent \"Create Summary\" processing...\n[7:41:39 AM] ℹ️ Input: O chiado (sibilos) que Larissa sente é o som produzido quando o ar passa por vias aéreas estreitas e inflamadas. Em pessoas com asma, a exposição a um alérgeno desencadeia a reação de fase inicial: os mastócitos e basófilos, carregados de IgE, liberam histamina, prostaglandina PGD₂ e leucotrienos (LTC₄, LTD₄, LTE₄). Esses mediadores contraem o músculo liso das vias aéreas (ASM) e provocam broncoconstrição imediata, estreitando os bronquíolos.  \n\nAlém disso, a inflamação de tipo 2 (Th2, ILC2, IL‑4, IL‑5, IL‑13) atrai eosinófilos e outras células inflamatórias para a mucosa. Os eosinófilos liberam proteínas tóxicas e leucotrienos que danificam o epitélio e aumentam a produção de muco. O excesso de muco, junto com a contração do ASM, forma plugs que obstruem ainda mais os bronquíolos pequenos.  \n\nQuando o ar tenta entrar e sair dessas vias estreitas, ocorre turbulência, e o som de sibilos é percebido. Em casos de exacerbação, a hiperresponsividade das vias aéreas (AHR) impede o relaxamento normal do ASM após inspiração profunda, mantendo as vias estreitas e intensificando o chiado.  \n\nPortanto, os sibilos de Larissa refletem a combinação de broncoconstrição aguda, inflamação de tipo 2, aumento de muco e perda de relaxamento do músculo liso, que juntos reduzem o calibre das vias aéreas e geram o som característico. O tratamento visa reduzir a inflamação e restaurar a função bronquial, diminuindo a frequência e a intensidade desses chiados.\n[7:41:41 AM] ℹ️ Output: Asthma is a chronic inflammatory airway disease marked by variable airflow limitation, airway hyperresponsiveness (AHR), and episodic dyspnea, cough, and wheeze. The strongest risk factor is atopy, a ...\n[7:41:41 AM] 📡 Published to \"CASE_SUMMARY\": Asthma is a chronic inflammatory airway disease marked by variable airflow limitation, airway hyperr...\n[7:41:41 AM] ✅ Agent \"Create Summary\" completed\n[7:41:41 AM] ❌ No subscribers for topic \"case_summary\"\n[7:41:41 AM] ✅ \n=== EXECUTION COMPLETE ===\n",
+    "lastMessages": {
+      "start": "System initialized",
+      "case_explanation": "O chiado (sibilos) que Larissa sente é o som produzido quando o ar passa por vias aéreas estreitas e inflamadas. Em pessoas com asma, a exposição a um alérgeno desencadeia a reação de fase inicial: os mastócitos e basófilos, carregados de IgE, liberam histamina, prostaglandina PGD₂ e leucotrienos (LTC₄, LTD₄, LTE₄). Esses mediadores contraem o músculo liso das vias aéreas (ASM) e provocam broncoconstrição imediata, estreitando os bronquíolos.  \n\nAlém disso, a inflamação de tipo 2 (Th2, ILC2, IL‑4, IL‑5, IL‑13) atrai eosinófilos e outras células inflamatórias para a mucosa. Os eosinófilos liberam proteínas tóxicas e leucotrienos que danificam o epitélio e aumentam a produção de muco. O excesso de muco, junto com a contração do ASM, forma plugs que obstruem ainda mais os bronquíolos pequenos.  \n\nQuando o ar tenta entrar e sair dessas vias estreitas, ocorre turbulência, e o som de sibilos é percebido. Em casos de exacerbação, a hiperresponsividade das vias aéreas (AHR) impede o relaxamento normal do ASM após inspiração profunda, mantendo as vias estreitas e intensificando o chiado.  \n\nPortanto, os sibilos de Larissa refletem a combinação de broncoconstrição aguda, inflamação de tipo 2, aumento de muco e perda de relaxamento do músculo liso, que juntos reduzem o calibre das vias aéreas e geram o som característico. O tratamento visa reduzir a inflamação e restaurar a função bronquial, diminuindo a frequência e a intensidade desses chiados.",
+      "case_summary": "Asthma is a chronic inflammatory airway disease marked by variable airflow limitation, airway hyperresponsiveness (AHR), and episodic dyspnea, cough, and wheeze. The strongest risk factor is atopy, a genetic tendency to produce allergen‑specific IgE that primes mast cells and basophils. When a sensitized individual inhales an allergen, IgE cross‑links on these cells, triggering rapid degranulation and release of histamine, prostaglandin PGD₂, and cysteinyl leukotrienes (LTC₄, LTD₄, LTE₄). These mediators contract airway smooth muscle (ASM) and cause immediate bronchoconstriction, the early‑phase reaction that lasts minutes.\n\nAbout six hours later, the late‑phase reaction begins. Infiltration of eosinophils, T lymphocytes, basophils, neutrophils, monocytes, and dendritic cells occurs. Cytokines and mediators released during this phase sustain ASM contraction, raise baseline AHR, and produce airflow obstruction that is only partially reversible with β‑agonists. The central drivers of this type 2 inflammation are Th2 cells and group 2 innate lymphoid cells (ILC2s). IL‑4 promotes Th2 differentiation, IgE class switching, and mast‑cell priming; IL‑5 is the key cytokine for eosinophil maturation, release, and survival; IL‑13 induces mucosal gland hyperplasia, mucus hypersecretion, subepithelial fibrosis, and airway remodeling. Eosinophils, recruited by IL‑5 and eotaxins, release toxic granule proteins (e.g., major basic protein) and leukotrienes that damage the epithelium.\n\nInnate immunity also contributes. Epithelial Toll‑like receptors (e.g., TLR4) sense environmental insults and trigger the release of epithelial alarmins—IL‑25, IL‑33, and thymic stromal lymphopoietin (TSLP). These alarmins activate ILC2s independently of antigen presentation, amplifying the type 2 cascade.\n\nA subset of asthma is neutrophilic, characterized by neutrophil‑predominant inflammation, severe disease, glucocorticoid dependence, and distinct non‑type 2 pathways. This phenotype is associated with acute fatal exacerbations and requires different therapeutic approaches.\n\nChronic inflammation drives airway remodeling. Persistent inflammation leads to loss of ciliated epithelium, goblet cell hyperplasia, subepithelial basement membrane thickening, myofibroblast proliferation, increased vascularity, and ASM hypertrophy/hyperplasia. The epithelial‑mesenchymal trophic unit perpetuates this remodeling: epithelial cells secrete pro‑fibrogenic growth factors (TGF‑β₂, FGF‑2, IGF‑1, PDGF, endothelin‑1, MMP‑9) that stimulate fibroblasts and ASM to deposit extracellular matrix, contributing to irreversible airflow obstruction.\n\nPhysiologically, airflow limitation arises from acute ASM contraction, bronchial wall edema, structural remodeling, and mucus plugging. Small‑airway narrowing (<2 mm) causes premature closure, air trapping, elevated residual volume, and dynamic hyperinflation. Mucus plugs, especially in severe or fatal asthma, can occlude up to 35 % of small airways, worsening spirometry. AHR reflects an exaggerated narrowing response to minor stimuli, partly due to impaired ASM relaxation after deep inspiration.\n\nDisease severity and susceptibility are modulated by genetics, environmental exposures (allergens, pollution, tobacco smoke, endotoxins), and early viral or bacterial infections. Targeted biologic therapies have emerged by interrupting these pathways: anti‑IgE (omalizumab), anti‑IL‑5/IL‑5R (mepolizumab, benralizumab, reslizumab), anti‑IL‑4Rα (dupilumab), and anti‑TSLP (tezepelumab). These agents illustrate how understanding the underlying immunopathogenesis translates into precision treatment for severe, uncontrolled asthma."
+    }
+  }
+}

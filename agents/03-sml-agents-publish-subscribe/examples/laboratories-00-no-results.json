@@ -1,0 +1,53 @@
+{
+  "systemVersion": "2.0",
+  "id": "53cf71b3dbfff10151e72c3415007f52",
+  "title": "laboratories-00-results",
+  "description": "",
+  "version": "1.0",
+  "previousVersion": null,
+  "nextVersion": null,
+  "createdAt": "2026-06-11T15:47:51.155Z",
+  "updatedAt": "2026-12-08T18:21:37.790Z",
+  "stack": [
+    [
+      {
+        "id": "e7d582bf1cdf",
+        "type": "agent",
+        "kind": "model",
+        "description": "",
+        "visible": true,
+        "title": "Agent 1",
+        "model": "phi4-mini",
+        "prompt": "Who are you?",
+        "factsRules": "",
+        "query": "",
+        "subscribeTopic": "START",
+        "publishTopic": "ANSWER"
+      },
+      {
+        "id": "b858d5d21d70",
+        "type": "view",
+        "kind": "textual",
+        "description": "",
+        "visible": true,
+        "title": "Textual Result 1",
+        "subscribeTopic": "ANSWER",
+        "renderMode": "markdown",
+        "nerTab": "highlighted"
+      }
+    ],
+    [
+      {
+        "id": "3d9fa71f3e0a",
+        "type": "view",
+        "kind": "logs",
+        "description": "",
+        "visible": false,
+        "title": "Execution Log",
+        "subscribeTopic": "",
+        "renderMode": "raw",
+        "nerTab": "highlighted"
+      }
+    ]
+  ]
+}

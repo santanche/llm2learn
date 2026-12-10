@@ -1,0 +1,90 @@
+{
+  "systemVersion": "2.0",
+  "id": "942387f1c0a649ff562db31168a42b59",
+  "title": "Text Summarization",
+  "description": "",
+  "version": "1.0",
+  "previousVersion": null,
+  "nextVersion": null,
+  "createdAt": "2026-12-09T08:55:58.719Z",
+  "updatedAt": "2026-12-09T08:59:46.348Z",
+  "stack": [
+    [
+      {
+        "id": "01dc3525a45d",
+        "type": "datasource",
+        "kind": "pdf",
+        "description": "",
+        "visible": true,
+        "label": "Article",
+        "content": "",
+        "subscribeTopic": "",
+        "appendContent": false,
+        "splitLastLine": false,
+        "firstTopic": "",
+        "nextTopic": "",
+        "publishTopic": "",
+        "documents": [
+          {
+            "name": "Pathogenesis of asthma - UpToDate_summary.pdf",
+            "text": "Asthma is a chronic inflammatory airway disorder defined by variable airflow\nlimitation, exaggerated airway hyperresponsiveness (AHR) to diverse stimuli, and\nclassic clinical symptoms of intermittent dyspnea, cough, and wheezing. Atopy—the\ngenetic predisposition to produce allergen-specific IgE antibodies against common\nenvironmental triggers—is the strongest identifiable risk factor for developing the\ndisease.\nAirway Inflammation & Immunopathogenesis\n• Early-Phase Reaction: Within minutes of allergen exposure in a sensitized individual,\ninhaled allergens crosslink IgE antibodies bound to high-affinity receptors on tissue\nmast cells and basophils. This induces rapid degranulation and the synthesis of\nmediators (histamine, prostaglandin PGD2, and cysteinyl leukotrienes LTC4, LTD4,\nLTE4) that directly contract airway smooth muscle (ASM) and trigger immediate\nbronchoconstriction.\n• Late-Phase Reaction: Approximately six hours later, an influx of inflammatory cells\n(eosinophils, T lymphocytes, basophils, neutrophils, monocytes, and dendritic cells)\narrives at the airway mucosa. Mediators released during this phase cause prolonged\nASM contraction, baseline AHR elevation, and airflow obstruction that is only partially\nreversible with beta-agonists.\n• Type 2 Immune Cascade: T-helper 2 (Th2) cells and group 2 innate lymphoid cells\n(ILC2s) produce key cytokines driving Type 2 inflammation:\n• IL-4: Promotes naive T-cell differentiation into Th2 cells, drives B-cell IgE class\nswitching, upregulates endothelial VCAM-1 for inflammatory cell recruitment, and\nprimes mast cells.\n• IL-5: Serves as the primary hematopoietic cytokine for eosinophil maturation, bone\nmarrow release, and survival.\n• IL-13: Induces mucosal gland hyperplasia, mucus hypersecretion, subepithelial\nfibrosis, and airway remodeling.\n• Eosinophils: Recruited by IL-5 and eotaxins, activated eosinophils release toxic\ngranule proteins (major basic protein, eosinophil cationic protein) and leukotrienes\nthat damage the bronchial epithelium.\n• Innate Immunity & Alarmins: Airway epithelial Toll-like receptors (such as TLR4\ntriggered by dust mites or endotoxins) prompt the release of epithelial alarmins—\nIL-25, IL-33, and thymic stromal lymphopoietin (TSLP). These alarmins directly\nactivate ILC2s to secrete IL-5 and IL-13 independently of adaptive antigen\npresentation.\n\n• Neutrophilic Subtype: Non-eosinophilic, neutrophil-predominant airway\ninflammation is associated with severe, glucocorticoid-dependent asthma, acute fatal\nexacerbations, and distinct non-Type 2 phenotypes.\nAirway Remodeling & Epithelial-Mesenchymal Unit\n• Structural Alterations: Chronic inflammation leads to persistent structural changes,\nincluding loss of ciliated epithelial cells, goblet cell hyperplasia, subepithelial reticular\nbasement membrane thickening, myofibroblast proliferation, increased vascularity,\nand ASM hypertrophy/hyperplasia.\n• Epithelial-Mesenchymal Trophic Unit: Dysfunctional bronchial epithelium and\nsubepithelial mesenchymal cells interact in a continuous cross-talk loop. Epithelial\ncells release pro-fibrogenic growth factors—including TGF-$\\beta2$, FGF-2, IGF-1,\nPDGF, endothelin-1, and matrix metalloproteinase-9 (MMP-9)—that stimulate\nfibroblasts and ASM to deposit extracellular matrix, contributing to irreversible\nairflow obstruction.\nPhysiology of Airflow Obstruction & Airway\nHyperresponsiveness\n• Mechanisms of Obstruction: Airflow limitation results from a combination of acute\nASM contraction, bronchial wall edema, structural remodeling, and widespread\nintraluminal mucus plugging.\n• Small vs. Large Airways: Narrowing of small airways (<2 mm in diameter) causes\npremature airway closure, air trapping, elevated residual volume (RV), and dynamic\nhyperinflation during breathing. High-resolution imaging demonstrates that large\nairways also experience heterogeneous narrowing and closure.\n• Mucus Plugging: High-density mucus plugs, closely tied to airway eosinophilia,\nocclude up to 35% of small airways in severe or fatal asthma, significantly worsening\nspirometric airflow parameters.\n• Pathophysiology of AHR: AHR is characterized by exaggerated airway narrowing in\nresponse to minor environmental or chemical stimuli. A defining physiological defect\nin asthmatic individuals is the loss of normal ASM relaxation following a deep\ninspiration, preventing the expected bronchodilation.\nModulatory Factors & Biological Targets\n• Modulating Risk Factors: Disease susceptibility and clinical severity are regulated by\ncomplex interactions between genetic factors, environmental exposures (allergens,\n\nair pollution, tobacco smoke, endotoxins), and early-life viral or bacterial respiratory\ntract infections.\n• Targeted Biological Therapies: Unraveling these pathways has established effective\nmolecular therapies for severe uncontrolled asthma, including anti-IgE (omalizumab),\nanti-IL-5/IL-5R (mepolizumab, benralizumab, reslizumab), anti-IL-4R$\\alpha$\n(dupilumab), and anti-TSLP (tezepelumab).",
+            "pages": 3,
+            "words": 615,
+            "truncated": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "5bb1643cadfb",
+        "type": "agent",
+        "kind": "model",
+        "description": "",
+        "visible": true,
+        "title": "Summarizer",
+        "model": "phi4-mini",
+        "prompt": "Summarize the following text:\n===\n{{Article}}\n===",
+        "systemPrompt": "",
+        "systemFolded": true,
+        "temperature": 0.1,
+        "factsRules": "",
+        "query": "",
+        "subscribeTopic": "START",
+        "publishTopic": "SUMMARY"
+      },
+      {
+        "id": "fe080feaf2f2",
+        "type": "view",
+        "kind": "textual",
+        "description": "",
+        "visible": true,
+        "title": "Summary",
+        "subscribeTopic": "SUMMARY",
+        "renderMode": "markdown",
+        "nerTab": "highlighted",
+        "content": "Asthma is a chronic inflammatory airway disease characterized by variable airflow limitation, exaggerated airway hyperresponsiveness (AHR), and symptoms like intermittent dyspnea, cough, and wheezing. Atopy is a significant risk factor for asthma. The early-phase reaction to allergens involves rapid degranulation of mast cells and basophils, leading to immediate bronchoconstriction. A late-phase reaction occurs hours later, involving various inflammatory cells and cytokines that cause prolonged ASM contraction and AHR. Type 2 immune responses, including Th2 cells and ILC2s, produce cytokines like IL-4, IL-5, and IL-13, which contribute to inflammation, mucus production, and airway remodeling. Neutrophilic inflammation is associated with severe asthma. Airway remodeling includes structural changes like loss of ciliated cells and ASM hypertrophy. AHR in asthma is due to a combination of ASM contraction, bronchial wall edema, and mucus plugging. Asthma severity is influenced by genetic, environmental, and early-life factors. Targeted biological therapies, such as anti-IgE, anti-IL-5/IL-5R, anti-IL-4Rα, and anti-TSLP, have been developed for severe uncontrolled asthma.",
+        "entities": []
+      }
+    ],
+    [
+      {
+        "id": "f74f37f00a82",
+        "type": "view",
+        "kind": "logs",
+        "description": "",
+        "visible": false,
+        "title": "Execution Log",
+        "subscribeTopic": "",
+        "renderMode": "raw",
+        "nerTab": "highlighted"
+      }
+    ]
+  ],
+  "results": {
+    "executionLog": "[5:59:38 AM] ℹ️ Running agent \"Summarizer\" alone\n[5:59:38 AM] ℹ️ No earlier message on \"START\": running with the START message\n[5:59:39 AM] 📡 Bus initialized for agent \"Summarizer\" alone\n[5:59:39 AM] 🤖 Agent \"Summarizer\" triggered by topic \"START\"\n[5:59:39 AM] 🤖 Agent \"Summarizer\" processing...\n[5:59:39 AM] ℹ️ Input: System initialized\n[5:59:46 AM] ℹ️ Output: Asthma is a chronic inflammatory airway disease characterized by variable airflow limitation, exaggerated airway hyperresponsiveness (AHR), and symptoms like intermittent dyspnea, cough, and wheezing....\n[5:59:46 AM] 📡 Published to \"SUMMARY\": Asthma is a chronic inflammatory airway disease characterized by variable airflow limitation, exagge...\n[5:59:46 AM] ✅ Agent \"Summarizer\" completed\n[5:59:46 AM] ✅ === AGENT \"Summarizer\" COMPLETE ===\n",
+    "lastMessages": {
+      "summary": "Asthma is a chronic inflammatory airway disease characterized by variable airflow limitation, exaggerated airway hyperresponsiveness (AHR), and symptoms like intermittent dyspnea, cough, and wheezing. Atopy is a significant risk factor for asthma. The early-phase reaction to allergens involves rapid degranulation of mast cells and basophils, leading to immediate bronchoconstriction. A late-phase reaction occurs hours later, involving various inflammatory cells and cytokines that cause prolonged ASM contraction and AHR. Type 2 immune responses, including Th2 cells and ILC2s, produce cytokines like IL-4, IL-5, and IL-13, which contribute to inflammation, mucus production, and airway remodeling. Neutrophilic inflammation is associated with severe asthma. Airway remodeling includes structural changes like loss of ciliated cells and ASM hypertrophy. AHR in asthma is due to a combination of ASM contraction, bronchial wall edema, and mucus plugging. Asthma severity is influenced by genetic, environmental, and early-life factors. Targeted biological therapies, such as anti-IgE, anti-IL-5/IL-5R, anti-IL-4Rα, and anti-TSLP, have been developed for severe uncontrolled asthma."
+    }
+  }
+}

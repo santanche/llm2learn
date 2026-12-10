@@ -1,30 +1,61 @@
 {
   "version": "1.0",
-  "timestamp": "2026-02-21T13:21:20.580Z",
-  "userQuestion": "",
+  "timestamp": "2026-12-08T14:06:45.529Z",
+  "views": [
+    {
+      "type": "textual",
+      "title": "Textual Result 1",
+      "subscribeTopic": "QUERY_RESULT",
+      "visible": true,
+      "savedContent": "",
+      "savedEntities": []
+    },
+    {
+      "type": "logs",
+      "title": "Execution Log",
+      "subscribeTopic": "",
+      "visible": true,
+      "savedContent": "",
+      "savedEntities": []
+    }
+  ],
   "dataSources": [
     {
-      "label": "DuckDB",
-      "content": "{\n  \"columns\": [\n    \"database_name\",\n    \"database_oid\",\n    \"schema_name\",\n    \"schema_oid\",\n    \"table_name\",\n    \"table_oid\",\n    \"comment\",\n    \"tags\",\n    \"internal\",\n    \"temporary\",\n    \"has_primary_key\",\n    \"estimated_size\",\n    \"column_count\",\n    \"index_count\",\n    \"check_constraint_count\",\n    \"sql\"\n  ],\n  \"rows\": [\n    [\n      \"medical\",\n      592,\n      \"main\",\n      590,\n      \"disease\",\n      2008,\n      null,\n      {},\n      false,\n      false,\n      true,\n      156,\n      2,\n      2,\n      0,\n      \"CREATE TABLE disease(disease_id INTEGER DEFAULT(nextval('disease_seq')) PRIMARY KEY, \\\"name\\\" VARCHAR UNIQUE);\"\n    ],\n    [\n      \"medical\",\n      592,\n      \"main\",\n      590,\n      \"disease_embedding\",\n      2034,\n      null,\n      {},\n      false,\n      false,\n      false,\n      156,\n      2,\n      0,\n      0,\n      \"CREATE TABLE disease_embedding(disease_id INTEGER, embedding DOUBLE[]);\"\n    ],\n    [\n      \"medical\",\n      592,\n      \"main\",\n      590,\n      \"disease_symptom\",\n      2028,\n      null,\n      {},\n      false,\n      false,\n      true,\n      3709,\n      3,\n      1,\n      0,\n      \"CREATE TABLE disease_symptom(disease_id INTEGER, symptom_id INTEGER, incidence FLOAT, PRIMARY KEY(disease_id, symptom_id));\"\n    ],\n    [\n      \"medical\",\n      592,\n      \"main\",\n      590,\n      \"symptom\",\n      2018,\n      null,\n      {},\n      false,\n      false,\n      true,\n      330,\n      2,\n      2,\n      0,\n      \"CREATE TABLE symptom(symptom_id INTEGER DEFAULT(nextval('symptom_seq')) PRIMARY KEY, \\\"name\\\" VARCHAR UNIQUE);\"\n    ]\n  ],\n  \"row_count\": 4\n}",
-      "subscribeTopic": "DUCKDB_TABLES"
+      "label": "Schema",
+      "type": "passive",
+      "content": "disease(disease_id, name)\nsymptom(symptom_id, name)\ndisease_symptom(disease_id, symptom_id, incidence)\n",
+      "subscribeTopic": "",
+      "appendContent": false,
+      "splitLastLine": false,
+      "firstTopic": "",
+      "nextTopic": "",
+      "publishTopic": "",
+      "visible": true
     }
   ],
   "agents": [
     {
       "title": "Agent 1",
-      "prompt": "SELECT * FROM duckdb_tables();",
-      "model": "SQL",
+      "prompt": "Given the following schema of a database:\n---\n{Schema}\n---\n\nCan you produce an SQL query to answer the question:\n{Question}\n\n---\n\nGive me only the SQL, ready to run, without any other text, also without markdown marks (without ```sql).",
+      "factsRules": "",
+      "query": "",
+      "model": "phi4-mini",
       "subscribeTopic": "START",
-      "publishTopic": "DUCKDB_TABLES",
-      "showResult": false
+      "publishTopic": "SQL_REQUEST",
+      "visible": true
     },
     {
       "title": "Agent 2",
-      "prompt": "Given the following JSON. For each field containing CREATE TABLE, can you extract the schema and show me: table (schema)?",
-      "model": "deepseek-coder:1.3b",
-      "subscribeTopic": "DUCKDB_TABLES",
-      "publishTopic": "",
-      "showResult": true
+      "prompt": "{Input}",
+      "factsRules": "",
+      "query": "",
+      "model": "SQL",
+      "subscribeTopic": "SQL_REQUEST",
+      "publishTopic": "QUERY_RESULT",
+      "visible": true
     }
-  ]
+  ],
+  "results": {
+    "executionLog": "[11:06:09 AM] ℹ️ Initializing Pub/Sub Agent System...\n[11:06:09 AM] ℹ️ Total agents configured: 2\n[11:06:09 AM] ℹ️ Data sources: 1\n[11:06:09 AM] 📡 Bus initialized\n[11:06:09 AM] 📡 Agent \"Agent 1\" subscribed to topic \"START\"\n[11:06:09 AM] 📡 Agent \"Agent 2\" subscribed to topic \"SQL_REQUEST\"\n[11:06:09 AM] 📡 Published to \"START\": System initialized\n[11:06:09 AM] 🤖 Agent \"Agent 1\" triggered by topic \"start\"\n[11:06:09 AM] 🤖 Agent \"Agent 1\" processing...\n[11:06:09 AM] ℹ️ Input: System initialized\n[11:06:23 AM] ℹ️ Output: SELECT d.name AS disease_name, s.name AS symptom_name\nFROM disease d\nJOIN disease_symptom ds ON d.disease_id = ds.disease_id\nJOIN symptom s ON ds.symptom_id = s.symptom_id;\n[11:06:23 AM] 📡 Published to \"SQL_REQUEST\": SELECT d.name AS disease_name, s.name AS symptom_name\nFROM disease d\nJOIN disease_symptom ds ON d.di...\n[11:06:23 AM] ✅ Agent \"Agent 1\" completed\n[11:06:23 AM] 🤖 Agent \"Agent 2\" triggered by topic \"sql_request\"\n[11:06:23 AM] 🤖 Agent \"Agent 2\" processing...\n[11:06:23 AM] ℹ️ Input: SELECT d.name AS disease_name, s.name AS symptom_name\nFROM disease d\nJOIN disease_symptom ds ON d.disease_id = ds.disease_id\nJOIN symptom s ON ds.symptom_id = s.symptom_id;\n[11:06:24 AM] ✅ SQL Query executed: 3709 rows returned\n[11:06:24 AM] ✅ Agent \"Agent 2\" completed\n[11:06:24 AM] ❌ No subscribers for topic \"query_result\"\n[11:06:24 AM] ✅ \n=== EXECUTION COMPLETE ===\n"
+  }
 }

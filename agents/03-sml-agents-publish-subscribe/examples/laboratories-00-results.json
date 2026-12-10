@@ -1,34 +1,61 @@
 {
+  "systemVersion": "2.0",
+  "id": "53cf71b3dbfff10151e72c3415007f52",
+  "title": "laboratories-00-results",
+  "description": "",
   "version": "1.0",
-  "timestamp": "2026-06-11T15:47:51.155Z",
-  "views": [
-    {
-      "type": "final",
-      "visible": true
-    },
-    {
-      "type": "logs",
-      "visible": true
-    }
-  ],
-  "finalRenderMode": "raw",
-  "dataSources": [],
-  "agents": [
-    {
-      "title": "Agent 1",
-      "prompt": "Who are you?",
-      "factsRules": "",
-      "query": "",
-      "model": "phi4-mini",
-      "subscribeTopic": "START",
-      "publishTopic": "",
-      "showResult": true,
-      "visible": true
-    }
+  "previousVersion": null,
+  "nextVersion": null,
+  "createdAt": "2026-06-11T15:47:51.155Z",
+  "updatedAt": "2026-12-08T18:21:37.790Z",
+  "stack": [
+    [
+      {
+        "id": "e7d582bf1cdf",
+        "type": "agent",
+        "kind": "model",
+        "description": "",
+        "visible": true,
+        "title": "Agent 1",
+        "model": "phi4-mini",
+        "prompt": "Who are you?",
+        "factsRules": "",
+        "query": "",
+        "subscribeTopic": "START",
+        "publishTopic": "ANSWER"
+      },
+      {
+        "id": "b858d5d21d70",
+        "type": "view",
+        "kind": "textual",
+        "description": "",
+        "visible": true,
+        "title": "Textual Result 1",
+        "subscribeTopic": "ANSWER",
+        "renderMode": "markdown",
+        "nerTab": "highlighted",
+        "content": "I am Phi, an AI developed by Microsoft. How can I assist you today?",
+        "entities": []
+      }
+    ],
+    [
+      {
+        "id": "3d9fa71f3e0a",
+        "type": "view",
+        "kind": "logs",
+        "description": "",
+        "visible": false,
+        "title": "Execution Log",
+        "subscribeTopic": "",
+        "renderMode": "raw",
+        "nerTab": "highlighted"
+      }
+    ]
   ],
   "results": {
-    "finalResult": "--- Agent 1 ---\n\nI am Phi, an AI developed by Microsoft. How can I assist you today?",
-    "nerResult": "",
-    "executionLog": "[12:46:02 PM] ℹ️ Initializing Pub/Sub Agent System...\n[12:46:02 PM] ℹ️ Total agents configured: 1\n[12:46:02 PM] ℹ️ Data sources: 0\n[12:46:09 PM] 📡 Bus initialized\n[12:46:09 PM] 📡 Agent \"Agent 1\" subscribed to topic \"START\"\n[12:46:09 PM] 📡 Published to \"START\": System initialized\n[12:46:09 PM] 🤖 Agent \"Agent 1\" triggered by topic \"start\"\n[12:46:09 PM] 🤖 Agent \"Agent 1\" processing...\n[12:46:09 PM] ℹ️ Input: System initialized\n[12:46:09 PM] ℹ️ Output: I am Phi, an AI developed by Microsoft. How can I assist you today?\n[12:46:09 PM] ✅ Agent \"Agent 1\" completed\n[12:46:09 PM] ✅ \n=== EXECUTION COMPLETE ===\n"
+    "executionLog": "[12:46:02 PM] ℹ️ Initializing Pub/Sub Agent System...\n[12:46:02 PM] ℹ️ Total agents configured: 1\n[12:46:02 PM] ℹ️ Data sources: 0\n[12:46:09 PM] 📡 Bus initialized\n[12:46:09 PM] 📡 Agent \"Agent 1\" subscribed to topic \"START\"\n[12:46:09 PM] 📡 Published to \"START\": System initialized\n[12:46:09 PM] 🤖 Agent \"Agent 1\" triggered by topic \"start\"\n[12:46:09 PM] 🤖 Agent \"Agent 1\" processing...\n[12:46:09 PM] ℹ️ Input: System initialized\n[12:46:09 PM] ℹ️ Output: I am Phi, an AI developed by Microsoft. How can I assist you today?\n[12:46:09 PM] ✅ Agent \"Agent 1\" completed\n[12:46:09 PM] ✅ \n=== EXECUTION COMPLETE ===\n\n[3:21:33 PM] ℹ️ Running agent \"Agent 1\" alone\n[3:21:33 PM] ℹ️ No earlier message on \"START\": running with the START message\n[3:21:33 PM] 📡 Bus initialized for agent \"Agent 1\" alone\n[3:21:33 PM] 🤖 Agent \"Agent 1\" triggered by topic \"START\"\n[3:21:33 PM] 🤖 Agent \"Agent 1\" processing...\n[3:21:33 PM] ℹ️ Input: System initialized\n[3:21:37 PM] ℹ️ Output: I am Phi, an AI developed by Microsoft. How can I assist you today?\n[3:21:37 PM] 📡 Published to \"ANSWER\": I am Phi, an AI developed by Microsoft. How can I assist you today?\n[3:21:37 PM] ✅ Agent \"Agent 1\" completed\n[3:21:37 PM] ✅ === AGENT \"Agent 1\" COMPLETE ===\n",
+    "lastMessages": {
+      "answer": "I am Phi, an AI developed by Microsoft. How can I assist you today?"
+    }
   }
 }
